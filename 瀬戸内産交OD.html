@@ -1,0 +1,317 @@
+<html lang="ja"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; media-src data:; style-src 'unsafe-inline'; connect-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+
+
+<title>OD図｜R6.4.1–R7.3.31 利用者OD表（乗降停留所・パスピー）</title>
+<style>
+:root{--ink:#1b2a3a;--muted:#5b6b7b;--line:#e3e8ee;--fw:#1f6fb2;--bw:#d9622b;--bg:#f7f9fb;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;color:var(--ink);background:var(--bg);line-height:1.7}
+header{background:var(--ink);color:#fff;padding:2.2rem 1.25rem 1.8rem}
+.wrap{max-width:1200px;margin:0 auto;padding:0 1.25rem}
+header .wrap{padding:0}
+.eyebrow{font-size:.8rem;letter-spacing:.12em;opacity:.75;margin:0 0 .4rem}
+h1{font-size:clamp(1.35rem,2.6vw,2rem);margin:0 0 .6rem;line-height:1.35}
+header p{margin:0;max-width:62rem;opacity:.9;font-size:.95rem}
+main{padding:1.6rem 0 3rem}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.3rem 1.3rem 1.5rem;margin:0 0 1.4rem}
+h2{font-size:1.15rem;margin:0 0 .8rem;padding-left:.6rem;border-left:4px solid var(--fw)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.8rem;margin:0 0 1.4rem}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem}
+.kpi b{display:block;font-size:1.45rem;line-height:1.2}
+.kpi span{font-size:.82rem;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:1.4rem 2.4rem;align-items:flex-start;margin:0 0 1rem;font-size:.88rem}
+.legend h3{font-size:.85rem;margin:0 0 .3rem;color:var(--muted);font-weight:600}
+.lg-dir span{display:inline-flex;align-items:center;gap:.4rem;margin-right:1rem}
+.sw{display:inline-block;width:28px;height:4px;border-radius:2px}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:#fcfdfe}
+.scroll:focus{outline:3px solid #7fb0dc;outline-offset:2px}
+.od{display:block;min-width:1500px;width:100%;height:auto}
+.hint{font-size:.8rem;color:var(--muted);margin:.5rem 0 0}
+.f{fill:none;stroke:var(--fw);stroke-opacity:.55;marker-end:url()}
+.f.L{marker-end:url()}
+.b{fill:none;stroke:var(--bw);stroke-opacity:.55;marker-end:url()}
+.b.L{marker-end:url()}
+.f:hover,.b:hover{stroke-opacity:.95}
+.st{fill:#2b3a4a;fill-opacity:.88;stroke:#fff;stroke-width:1.2}
+.gd{stroke:#e9edf2;stroke-width:1}
+.lb{font-size:13px;fill:var(--ink);writing-mode:vertical-rl}
+.ix{font-size:10px;fill:var(--muted);text-anchor:middle}
+.cap{font-size:13px;fill:var(--muted)}
+ul.notes{margin:.2rem 0 0;padding-left:1.2rem;font-size:.9rem}
+ul.notes li{margin:.25rem 0}
+table{border-collapse:collapse;width:100%;font-size:.86rem;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--line);padding:.35rem .55rem;text-align:right;white-space:nowrap}
+th:nth-child(2),td:nth-child(2){text-align:left}
+thead th{background:#eef3f8;position:sticky;top:0}
+.tbl{max-height:520px;overflow:auto;border:1px solid var(--line);border-radius:10px}
+footer{text-align:center;font-size:.8rem;color:var(--muted);padding:0 1rem 2rem}
+@media (max-width:640px){section{padding:1rem}.kpi b{font-size:1.2rem}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<p class="eyebrow">OD DIAGRAM ／ シート1：R6.4.1-R7.3.31</p>
+<h1>停留所間OD図 — R6.4.1〜R7.3.31 利用者のOD表（乗降停留所・パスピー）</h1>
+<p>停留所は表の行順（1〜48）で左から右へ一直線に配置。円の面積は総乗降数（行和＋列和）に、矢印の太さはOD移動数に比例します。右向き（行番号小→大）は上側、左向き（大→小）は下側に分離して描画しています。</p>
+</div>
+</header>
+
+<main class="wrap">
+<div class="kpis" aria-label="主要指標">
+<div class="kpi"><span>総乗降数が最大の停留所</span><b>広駅前 31,963</b><span>乗車13,869＋降車18,094</span></div>
+<div class="kpi"><span>最大のOD流動</span><b>見戸代→広駅前 1,905</b><span>図中で最も太い下側の矢印</span></div>
+<div class="kpi"><span>図示した流動</span><b>67本</b><span>OD値400以上（0は除外）</span></div>
+<div class="kpi"><span>停留所数</span><b>48</b><span>行順に厳密配置</span></div>
+</div>
+
+<section aria-labelledby="h-od">
+<h2 id="h-od">OD図</h2>
+<div class="legend">
+<div class="lg-dir"><h3>方向</h3>
+<span><i class="sw" style="background:var(--fw)"></i>上側：右向き（行番号 小→大）</span>
+<span><i class="sw" style="background:var(--bw)"></i>下側：左向き（行番号 大→小）</span>
+</div>
+<div><h3>円の大きさ（総乗降数・面積比例）</h3>
+<svg width="190" height="48" viewBox="0 0 190 48" role="img" aria-label="円の凡例：1,000、5,000、20,000">
+<circle cx="14" cy="26" r="4.5" class="st"></circle><text x="24" y="30" font-size="11" fill="#5b6b7b">1,000</text>
+<circle cx="74" cy="26" r="10.1" class="st"></circle><text x="88" y="30" font-size="11" fill="#5b6b7b">5,000</text>
+<circle cx="146" cy="26" r="20.2" class="st"></circle><text x="136" y="30" font-size="10" fill="#fff">20,000</text>
+</svg></div>
+<div><h3>矢印の太さ（OD移動数・幅比例）</h3>
+<svg width="250" height="48" viewBox="0 0 250 48" role="img" aria-label="線幅の凡例：400、1,000、1,900">
+<line x1="4" y1="20" x2="54" y2="20" stroke="#1b2a3a" stroke-width="2"></line><text x="14" y="40" font-size="11" fill="#5b6b7b">400</text>
+<line x1="84" y1="20" x2="134" y2="20" stroke="#1b2a3a" stroke-width="5"></line><text x="92" y="40" font-size="11" fill="#5b6b7b">1,000</text>
+<line x1="164" y1="20" x2="214" y2="20" stroke="#1b2a3a" stroke-width="9.5"></line><text x="172" y="40" font-size="11" fill="#5b6b7b">1,900</text>
+</svg></div>
+</div>
+
+<div class="scroll" tabindex="0" role="region" aria-label="OD図（横スクロール可）">
+<svg class="od" viewBox="0 0 2000 880" role="img" aria-labelledby="odt odd">
+<title id="odt">停留所間OD図（R6.4.1〜R7.3.31）</title>
+<desc id="odd">48停留所を表の行順に左から右へ配置。円の面積は総乗降数に比例。OD値400以上の67流動を矢印で表示。上側は右向き、下側は左向き。最大は見戸代から広駅前の1,905。</desc>
+<defs>
+<marker id="fs" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1f6fb2" fill-opacity=".85"></path></marker>
+<marker id="fl" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1f6fb2" fill-opacity=".85"></path></marker>
+<marker id="bs" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0L10,5L0,10z" fill="#d9622b" fill-opacity=".85"></path></marker>
+<marker id="bl" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0L10,5L0,10z" fill="#d9622b" fill-opacity=".85"></path></marker>
+</defs>
+
+<text x="20" y="40" class="cap">▲ 上側：右向きの流動（行番号の小さい停留所 → 大きい停留所）</text>
+<text x="20" y="868" class="cap">▼ 下側：左向きの流動（行番号の大きい停留所 → 小さい停留所）／ 太さ＝OD移動数、400未満は非表示</text>
+
+<g aria-hidden="true">
+<line x1="40" y1="400" x2="1960" y2="400" stroke="#c9d2dc" stroke-width="1.5"></line>
+<path class="gd" d="M60 400V728M100 400V728M140 400V728M180 400V728M220 400V728M260 400V728M300 400V728M340 400V728M380 400V728M420 400V728M460 400V728M500 400V728M540 400V728M580 400V728M620 400V728M660 400V728M700 400V728M740 400V728M780 400V728M820 400V728M860 400V728M900 400V728M940 400V728M980 400V728M1020 400V728M1060 400V728M1100 400V728M1140 400V728M1180 400V728M1220 400V728M1260 400V728M1300 400V728M1340 400V728M1380 400V728M1420 400V728M1460 400V728M1500 400V728M1540 400V728M1580 400V728M1620 400V728M1660 400V728M1700 400V728M1740 400V728M1780 400V728M1820 400V728M1860 400V728M1900 400V728M1940 400V728"></path>
+</g>
+
+<g>
+<path class="f L" stroke-width="7.1" d="M220,375A260,114 0 0 1 740,384"><title>広駅前→見戸代 1,416</title></path>
+<path class="f L" stroke-width="7.0" d="M220,375A280,121 0 0 1 780,384"><title>広駅前→塩浜新開 1,391</title></path>
+<path class="f" stroke-width="4.7" d="M220,375A340,142 0 0 1 900,384"><title>広駅前→向小市の浜 931</title></path>
+<path class="f" stroke-width="4.7" d="M220,375A520,207 0 0 1 1260,385"><title>広駅前→営農センター 943</title></path>
+<path class="f" stroke-width="3.9" d="M220,375A240,106 0 0 1 700,386"><title>広駅前→小仁方 778</title></path>
+<path class="f" stroke-width="3.9" d="M300,383A580,229 0 0 1 1460,384"><title>東のりば→小野浦集会所 788</title></path>
+<path class="f" stroke-width="3.7" d="M220,375A320,135 0 0 1 860,386"><title>広駅前→三之瀬 749</title></path>
+<path class="f" stroke-width="3.6" d="M220,375A60,42 0 0 1 340,387"><title>広駅前→白石 715</title></path>
+<path class="f" stroke-width="3.5" d="M60,383A340,142 0 0 1 740,384"><title>中国労災病院→見戸代 709</title></path>
+<path class="f" stroke-width="3.5" d="M180,388A60,42 0 0 1 300,380"><title>オークアリーナ入口→東のりば 690</title></path>
+<path class="f" stroke-width="3.4" d="M140,384A120,63 0 0 1 380,384"><title>広交叉点→西神町 673</title></path>
+<path class="f" stroke-width="3.1" d="M60,383A780,301 0 0 1 1620,388"><title>中国労災病院→久比 616</title></path>
+<path class="f" stroke-width="3.1" d="M60,383A420,171 0 0 1 900,384"><title>中国労災病院→向小市の浜 614</title></path>
+<path class="f" stroke-width="2.9" d="M220,375A80,49 0 0 1 380,384"><title>広駅前→西神町 581</title></path>
+<path class="f" stroke-width="2.9" d="M60,383A700,272 0 0 1 1460,384"><title>中国労災病院→小野浦集会所 583</title></path>
+<path class="f" stroke-width="2.8" d="M300,383A220,99 0 0 1 740,384"><title>東のりば→見戸代 555</title></path>
+<path class="f" stroke-width="2.8" d="M300,383A300,128 0 0 1 900,384"><title>東のりば→向小市の浜 558</title></path>
+<path class="f" stroke-width="2.8" d="M820,386A320,135 0 0 1 1460,384"><title>下蒲刈中学校→小野浦集会所 557</title></path>
+<path class="f" stroke-width="2.7" d="M180,388A80,49 0 0 1 340,387"><title>オークアリーナ入口→白石 548</title></path>
+<path class="f" stroke-width="2.7" d="M140,384A320,135 0 0 1 780,384"><title>広交叉点→塩浜新開 543</title></path>
+<path class="f" stroke-width="2.7" d="M60,383A680,265 0 0 1 1420,384"><title>中国労災病院→豊浜支所 532</title></path>
+<path class="f" stroke-width="2.6" d="M140,384A380,157 0 0 1 900,384"><title>広交叉点→向小市の浜 527</title></path>
+<path class="f" stroke-width="2.5" d="M60,383A360,150 0 0 1 780,384"><title>中国労災病院→塩浜新開 502</title></path>
+<path class="f" stroke-width="2.5" d="M300,383A560,222 0 0 1 1420,384"><title>東のりば→豊浜支所 503</title></path>
+<path class="f" stroke-width="2.4" d="M60,383A160,78 0 0 1 380,384"><title>中国労災病院→西神町 480</title></path>
+<path class="f" stroke-width="2.3" d="M260,386A60,42 0 0 1 380,384"><title>白岳入口→西神町 465</title></path>
+<path class="f" stroke-width="2.3" d="M220,375A300,128 0 0 1 820,383"><title>広駅前→下蒲刈中学校 461</title></path>
+<path class="f" stroke-width="2.3" d="M180,388A40,34 0 0 1 260,383"><title>オークアリーナ入口→白岳入口 453</title></path>
+<path class="f" stroke-width="2.3" d="M220,375A620,243 0 0 1 1460,384"><title>広駅前→小野浦集会所 453</title></path>
+<path class="f" stroke-width="2.2" d="M140,384A300,128 0 0 1 740,384"><title>広交叉点→見戸代 437</title></path>
+<path class="f" stroke-width="2.2" d="M300,383A540,214 0 0 1 1380,389"><title>東のりば→豊浜桟橋 434</title></path>
+<path class="f" stroke-width="2.1" d="M220,375A640,250 0 0 1 1500,389"><title>広駅前→漁組前 419</title></path>
+<path class="f" stroke-width="2.0" d="M300,383A260,114 0 0 1 820,383"><title>東のりば→下蒲刈中学校 408</title></path>
+<path class="f" stroke-width="2.0" d="M300,383A480,193 0 0 1 1260,385"><title>東のりば→営農センター 405</title></path>
+</g>
+
+<g>
+<path class="b L" stroke-width="9.5" d="M740,413A260,114 0 0 1 220,429"><title>見戸代→広駅前 1,905</title></path>
+<path class="b L" stroke-width="8.1" d="M900,413A340,142 0 0 1 220,429"><title>向小市の浜→広駅前 1,616</title></path>
+<path class="b L" stroke-width="7.0" d="M780,413A280,121 0 0 1 220,429"><title>塩浜新開→広駅前 1,407</title></path>
+<path class="b L" stroke-width="6.5" d="M340,410A80,49 0 0 1 180,415"><title>白石→オークアリーナ入口 1,307</title></path>
+<path class="b L" stroke-width="5.7" d="M860,411A320,135 0 0 1 220,429"><title>三之瀬→広駅前 1,143</title></path>
+<path class="b" stroke-width="4.6" d="M1260,412A520,207 0 0 1 220,429"><title>営農センター→広駅前 920</title></path>
+<path class="b" stroke-width="4.4" d="M1620,409A720,279 0 0 1 220,429"><title>久比→広駅前 872</title></path>
+<path class="b" stroke-width="4.3" d="M380,413A80,49 0 0 1 220,429"><title>西神町→広駅前 865</title></path>
+<path class="b" stroke-width="3.9" d="M1460,413A620,243 0 0 1 220,429"><title>小野浦集会所→広駅前 784</title></path>
+<path class="b" stroke-width="3.7" d="M1420,413A600,236 0 0 1 220,429"><title>豊浜支所→広駅前 742</title></path>
+<path class="b" stroke-width="3.5" d="M300,417A60,42 0 0 1 180,415"><title>東のりば→オークアリーナ入口 700</title></path>
+<path class="b" stroke-width="3.4" d="M1460,413A320,135 0 0 1 820,417"><title>小野浦集会所→下蒲刈中学校 672</title></path>
+<path class="b" stroke-width="3.3" d="M700,411A240,106 0 0 1 220,429"><title>小仁方→広駅前 667</title></path>
+<path class="b" stroke-width="3.2" d="M820,414A300,128 0 0 1 220,429"><title>下蒲刈中学校→広駅前 643</title></path>
+<path class="b" stroke-width="3.0" d="M740,413A340,142 0 0 1 60,420"><title>見戸代→中国労災病院 597</title></path>
+<path class="b" stroke-width="2.9" d="M780,413A360,150 0 0 1 60,420"><title>塩浜新開→中国労災病院 572</title></path>
+<path class="b" stroke-width="2.7" d="M1460,413A700,272 0 0 1 60,420"><title>小野浦集会所→中国労災病院 545</title></path>
+<path class="b" stroke-width="2.7" d="M1780,408A780,301 0 0 1 220,429"><title>大長港→広駅前 542</title></path>
+<path class="b" stroke-width="2.6" d="M900,413A420,171 0 0 1 60,420"><title>向小市の浜→中国労災病院 519</title></path>
+<path class="b" stroke-width="2.4" d="M1460,413A580,229 0 0 1 300,420"><title>小野浦集会所→東のりば 486</title></path>
+<path class="b" stroke-width="2.4" d="M300,417A80,49 0 0 1 140,420"><title>東のりば→広交叉点 483</title></path>
+<path class="b" stroke-width="2.4" d="M1420,413A660,258 0 0 1 100,414"><title>豊浜支所→二級橋 475</title></path>
+<path class="b" stroke-width="2.3" d="M1020,408A400,164 0 0 1 220,429"><title>田戸→広駅前 453</title></path>
+<path class="b" stroke-width="2.2" d="M260,414A40,34 0 0 1 180,415"><title>白岳入口→オークアリーナ入口 449</title></path>
+<path class="b" stroke-width="2.2" d="M700,411A220,99 0 0 1 260,417"><title>小仁方→白岳入口 441</title></path>
+<path class="b" stroke-width="2.2" d="M700,411A280,121 0 0 1 140,420"><title>小仁方→広交叉点 434</title></path>
+<path class="b" stroke-width="2.2" d="M1500,409A640,250 0 0 1 220,429"><title>漁組前→広駅前 430</title></path>
+<path class="b" stroke-width="2.1" d="M380,413A160,78 0 0 1 60,420"><title>西神町→中国労災病院 427</title></path>
+<path class="b" stroke-width="2.1" d="M860,411A280,121 0 0 1 300,420"><title>三之瀬→東のりば 421</title></path>
+<path class="b" stroke-width="2.1" d="M1100,407A440,178 0 0 1 220,429"><title>宮盛→広駅前 414</title></path>
+<path class="b" stroke-width="2.1" d="M820,414A160,78 0 0 1 500,411"><title>下蒲刈中学校→大東踏切前 413</title></path>
+<path class="b" stroke-width="2.1" d="M1420,413A680,265 0 0 1 60,420"><title>豊浜支所→中国労災病院 412</title></path>
+<path class="b" stroke-width="2.0" d="M780,413A240,106 0 0 1 300,420"><title>塩浜新開→東のりば 403</title></path>
+</g>
+
+<g>
+<circle class="st" cx="60" cy="400" r="17.4"><title>1 中国労災病院 14,819</title></circle>
+<circle class="st" cx="100" cy="400" r="11"><title>2 二級橋 5,917</title></circle>
+<circle class="st" cx="140" cy="400" r="16.5"><title>3 広交叉点 13,365</title></circle>
+<circle class="st" cx="180" cy="400" r="12"><title>4 オークアリーナ入口 7,000</title></circle>
+<circle class="st" cx="220" cy="400" r="25.5"><title>5 広駅前 31,963</title></circle>
+<circle class="st" cx="260" cy="400" r="14.4"><title>6 白岳入口 10,159</title></circle>
+<circle class="st" cx="300" cy="400" r="17.4"><title>7 東のりば 14,854</title></circle>
+<circle class="st" cx="340" cy="400" r="9.7"><title>8 白石 4,580</title></circle>
+<circle class="st" cx="380" cy="400" r="12.8"><title>9 西神町 7,966</title></circle>
+<circle class="st" cx="420" cy="400" r="6"><title>10 汐込川 1,767</title></circle>
+<circle class="st" cx="460" cy="400" r="8.4"><title>11 仁方駅前 3,438</title></circle>
+<circle class="st" cx="500" cy="400" r="8.2"><title>12 大東踏切前 3,275</title></circle>
+<circle class="st" cx="540" cy="400" r="4.4"><title>13 大東 963</title></circle>
+<circle class="st" cx="580" cy="400" r="4.2"><title>14 大歳町 885</title></circle>
+<circle class="st" cx="620" cy="400" r="1.7"><title>15 戸浜西 139</title></circle>
+<circle class="st" cx="660" cy="400" r="1.5"><title>16 戸浜 48（最小表示）</title></circle>
+<circle class="st" cx="700" cy="400" r="11.2"><title>17 小仁方 6,167</title></circle>
+<circle class="st" cx="740" cy="400" r="12.7"><title>18 見戸代 7,945</title></circle>
+<circle class="st" cx="780" cy="400" r="12.6"><title>19 塩浜新開 7,753</title></circle>
+<circle class="st" cx="820" cy="400" r="14.4"><title>20 下蒲刈中学校 10,127</title></circle>
+<circle class="st" cx="860" cy="400" r="11.1"><title>21 三之瀬 6,047</title></circle>
+<circle class="st" cx="900" cy="400" r="12.6"><title>22 向小市の浜 7,813</title></circle>
+<circle class="st" cx="940" cy="400" r="5.5"><title>23 向桟橋 1,481</title></circle>
+<circle class="st" cx="980" cy="400" r="6.6"><title>24 田戸東谷 2,106</title></circle>
+<circle class="st" cx="1020" cy="400" r="7.8"><title>25 田戸 2,994</title></circle>
+<circle class="st" cx="1060" cy="400" r="2.9"><title>26 蒲刈支所前 415</title></circle>
+<circle class="st" cx="1100" cy="400" r="7"><title>27 宮盛 2,402</title></circle>
+<circle class="st" cx="1140" cy="400" r="5.9"><title>28 小浜 1,727</title></circle>
+<circle class="st" cx="1180" cy="400" r="2.4"><title>29 大浦 280</title></circle>
+<circle class="st" cx="1220" cy="400" r="3.8"><title>30 大浦西 693</title></circle>
+<circle class="st" cx="1260" cy="400" r="11.6"><title>31 営農センター 6,588</title></circle>
+<circle class="st" cx="1300" cy="400" r="7.4"><title>32 山崎 2,655</title></circle>
+<circle class="st" cx="1340" cy="400" r="6.9"><title>33 豊浜中学校 2,338</title></circle>
+<circle class="st" cx="1380" cy="400" r="8.4"><title>34 豊浜桟橋 3,417</title></circle>
+<circle class="st" cx="1420" cy="400" r="12.6"><title>35 豊浜支所 7,723</title></circle>
+<circle class="st" cx="1460" cy="400" r="13.2"><title>36 小野浦集会所 8,598</title></circle>
+<circle class="st" cx="1500" cy="400" r="8.5"><title>37 漁組前 3,566</title></circle>
+<circle class="st" cx="1540" cy="400" r="8.6"><title>38 大浜桟橋 3,654</title></circle>
+<circle class="st" cx="1580" cy="400" r="3.1"><title>39 立花港 486</title></circle>
+<circle class="st" cx="1620" cy="400" r="8.7"><title>40 久比 3,744</title></circle>
+<circle class="st" cx="1660" cy="400" r="6.7"><title>41 久比港 2,200</title></circle>
+<circle class="st" cx="1700" cy="400" r="3.6"><title>42 初崎 648</title></circle>
+<circle class="st" cx="1740" cy="400" r="5.6"><title>43 小長港 1,529</title></circle>
+<circle class="st" cx="1780" cy="400" r="8.4"><title>44 大長港 3,476</title></circle>
+<circle class="st" cx="1820" cy="400" r="5.6"><title>45 大長大浦 1,536</title></circle>
+<circle class="st" cx="1860" cy="400" r="6.2"><title>46 御手洗港 1,892</title></circle>
+<circle class="st" cx="1900" cy="400" r="2.8"><title>47 住吉神社前 376</title></circle>
+<circle class="st" cx="1940" cy="400" r="1.5"><title>48 太高山 6（最小表示）</title></circle>
+</g>
+
+<g aria-hidden="true">
+<text class="ix" x="60" y="740">1</text><text class="ix" x="100" y="740">2</text><text class="ix" x="140" y="740">3</text><text class="ix" x="180" y="740">4</text><text class="ix" x="220" y="740">5</text><text class="ix" x="260" y="740">6</text><text class="ix" x="300" y="740">7</text><text class="ix" x="340" y="740">8</text><text class="ix" x="380" y="740">9</text><text class="ix" x="420" y="740">10</text><text class="ix" x="460" y="740">11</text><text class="ix" x="500" y="740">12</text><text class="ix" x="540" y="740">13</text><text class="ix" x="580" y="740">14</text><text class="ix" x="620" y="740">15</text><text class="ix" x="660" y="740">16</text><text class="ix" x="700" y="740">17</text><text class="ix" x="740" y="740">18</text><text class="ix" x="780" y="740">19</text><text class="ix" x="820" y="740">20</text><text class="ix" x="860" y="740">21</text><text class="ix" x="900" y="740">22</text><text class="ix" x="940" y="740">23</text><text class="ix" x="980" y="740">24</text><text class="ix" x="1020" y="740">25</text><text class="ix" x="1060" y="740">26</text><text class="ix" x="1100" y="740">27</text><text class="ix" x="1140" y="740">28</text><text class="ix" x="1180" y="740">29</text><text class="ix" x="1220" y="740">30</text><text class="ix" x="1260" y="740">31</text><text class="ix" x="1300" y="740">32</text><text class="ix" x="1340" y="740">33</text><text class="ix" x="1380" y="740">34</text><text class="ix" x="1420" y="740">35</text><text class="ix" x="1460" y="740">36</text><text class="ix" x="1500" y="740">37</text><text class="ix" x="1540" y="740">38</text><text class="ix" x="1580" y="740">39</text><text class="ix" x="1620" y="740">40</text><text class="ix" x="1660" y="740">41</text><text class="ix" x="1700" y="740">42</text><text class="ix" x="1740" y="740">43</text><text class="ix" x="1780" y="740">44</text><text class="ix" x="1820" y="740">45</text><text class="ix" x="1860" y="740">46</text><text class="ix" x="1900" y="740">47</text><text class="ix" x="1940" y="740">48</text>
+<text class="lb" x="60" y="748">中国労災病院</text><text class="lb" x="100" y="748">二級橋</text><text class="lb" x="140" y="748">広交叉点</text><text class="lb" x="180" y="748">オークアリーナ入口</text><text class="lb" x="220" y="748">広駅前</text><text class="lb" x="260" y="748">白岳入口</text><text class="lb" x="300" y="748">東のりば</text><text class="lb" x="340" y="748">白石</text><text class="lb" x="380" y="748">西神町</text><text class="lb" x="420" y="748">汐込川</text><text class="lb" x="460" y="748">仁方駅前</text><text class="lb" x="500" y="748">大東踏切前</text><text class="lb" x="540" y="748">大東</text><text class="lb" x="580" y="748">大歳町</text><text class="lb" x="620" y="748">戸浜西</text><text class="lb" x="660" y="748">戸浜</text><text class="lb" x="700" y="748">小仁方</text><text class="lb" x="740" y="748">見戸代</text><text class="lb" x="780" y="748">塩浜新開</text><text class="lb" x="820" y="748">下蒲刈中学校</text><text class="lb" x="860" y="748">三之瀬</text><text class="lb" x="900" y="748">向小市の浜</text><text class="lb" x="940" y="748">向桟橋</text><text class="lb" x="980" y="748">田戸東谷</text><text class="lb" x="1020" y="748">田戸</text><text class="lb" x="1060" y="748">蒲刈支所前</text><text class="lb" x="1100" y="748">宮盛</text><text class="lb" x="1140" y="748">小浜</text><text class="lb" x="1180" y="748">大浦</text><text class="lb" x="1220" y="748">大浦西</text><text class="lb" x="1260" y="748">営農センター</text><text class="lb" x="1300" y="748">山崎</text><text class="lb" x="1340" y="748">豊浜中学校</text><text class="lb" x="1380" y="748">豊浜桟橋</text><text class="lb" x="1420" y="748">豊浜支所</text><text class="lb" x="1460" y="748">小野浦集会所</text><text class="lb" x="1500" y="748">漁組前</text><text class="lb" x="1540" y="748">大浜桟橋</text><text class="lb" x="1580" y="748">立花港</text><text class="lb" x="1620" y="748">久比</text><text class="lb" x="1660" y="748">久比港</text><text class="lb" x="1700" y="748">初崎</text><text class="lb" x="1740" y="748">小長港</text><text class="lb" x="1780" y="748">大長港</text><text class="lb" x="1820" y="748">大長大浦</text><text class="lb" x="1860" y="748">御手洗港</text><text class="lb" x="1900" y="748">住吉神社前</text><text class="lb" x="1940" y="748">太高山</text>
+</g>
+</svg>
+</div>
+<p class="hint">小さい画面では図を横スクロールできます。矢印・円にポインタを合わせると停留所名と数値が表示されます。</p>
+</section>
+
+<section aria-labelledby="h-read">
+<h2 id="h-read">図の読み方と作図ルール</h2>
+<ul class="notes">
+<li><strong>配置：</strong>シート1（R6.4.1-R7.3.31）の行の並び（1 中国労災病院 〜 48 太高山）をそのまま左→右に採用しています。</li>
+<li><strong>円：</strong>半径＝√(総乗降数)÷7（面積比例）。総乗降数＝乗車計（行和）＋降車計（列和）。戸浜（48）と太高山（6）は視認のため最小半径1.5で表示しています。</li>
+<li><strong>矢印：</strong>線幅＝OD移動数÷200。0の流れは省略。さらに主要な流れを読み取れるよう、図示は<strong>OD値400以上の67流動</strong>に限定しました（1〜399の流動は非表示）。</li>
+<li><strong>重なり対策：</strong>右向きは上側・左向きは下側の半楕円弧に分離し、距離が長いほど弧を高くしています。太い線を先に描き、細い線が埋もれないようにしています。</li>
+<li>主な傾向：広駅前への下り方向（左向き）の流入が多く、見戸代・向小市の浜・塩浜新開・三之瀬から広駅前への流動が上位です。白石→オークアリーナ入口（1,307）も目立ちます。</li>
+</ul>
+</section>
+
+<section aria-labelledby="h-tbl">
+<h2 id="h-tbl">停留所別 乗降数（図の円の元データ）</h2>
+<div class="tbl" tabindex="0" role="region" aria-label="停留所別乗降数の表">
+<table>
+<thead><tr><th scope="col">行</th><th scope="col">停留所</th><th scope="col">乗車計（行和）</th><th scope="col">降車計（列和）</th><th scope="col">総乗降数</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>中国労災病院</td><td>8,227</td><td>6,592</td><td>14,819</td></tr>
+<tr><td>2</td><td>二級橋</td><td>1,867</td><td>4,050</td><td>5,917</td></tr>
+<tr><td>3</td><td>広交叉点</td><td>7,299</td><td>6,066</td><td>13,365</td></tr>
+<tr><td>4</td><td>オークアリーナ入口</td><td>3,008</td><td>3,992</td><td>7,000</td></tr>
+<tr><td>5</td><td>広駅前</td><td>13,869</td><td>18,094</td><td>31,963</td></tr>
+<tr><td>6</td><td>白岳入口</td><td>5,369</td><td>4,790</td><td>10,159</td></tr>
+<tr><td>7</td><td>東のりば</td><td>9,024</td><td>5,830</td><td>14,854</td></tr>
+<tr><td>8</td><td>白石</td><td>2,547</td><td>2,033※</td><td>4,580</td></tr>
+<tr><td>9</td><td>西神町</td><td>4,204</td><td>3,762※</td><td>7,966</td></tr>
+<tr><td>10</td><td>汐込川</td><td>817</td><td>950</td><td>1,767</td></tr>
+<tr><td>11</td><td>仁方駅前</td><td>1,588</td><td>1,850</td><td>3,438</td></tr>
+<tr><td>12</td><td>大東踏切前</td><td>951</td><td>2,324</td><td>3,275</td></tr>
+<tr><td>13</td><td>大東</td><td>627</td><td>336</td><td>963</td></tr>
+<tr><td>14</td><td>大歳町</td><td>281</td><td>604</td><td>885</td></tr>
+<tr><td>15</td><td>戸浜西</td><td>50</td><td>89</td><td>139</td></tr>
+<tr><td>16</td><td>戸浜</td><td>22</td><td>26</td><td>48</td></tr>
+<tr><td>17</td><td>小仁方</td><td>2,818</td><td>3,349</td><td>6,167</td></tr>
+<tr><td>18</td><td>見戸代</td><td>4,136</td><td>3,809</td><td>7,945</td></tr>
+<tr><td>19</td><td>塩浜新開</td><td>3,916</td><td>3,837</td><td>7,753</td></tr>
+<tr><td>20</td><td>下蒲刈中学校</td><td>4,804</td><td>5,323</td><td>10,127</td></tr>
+<tr><td>21</td><td>三之瀬</td><td>3,218</td><td>2,829※</td><td>6,047</td></tr>
+<tr><td>22</td><td>向小市の浜</td><td>3,966</td><td>3,847※</td><td>7,813</td></tr>
+<tr><td>23</td><td>向桟橋</td><td>1,023</td><td>458</td><td>1,481</td></tr>
+<tr><td>24</td><td>田戸東谷</td><td>1,007</td><td>1,099※</td><td>2,106</td></tr>
+<tr><td>25</td><td>田戸</td><td>1,707</td><td>1,287※</td><td>2,994</td></tr>
+<tr><td>26</td><td>蒲刈支所前</td><td>108</td><td>307</td><td>415</td></tr>
+<tr><td>27</td><td>宮盛</td><td>1,215</td><td>1,187※</td><td>2,402</td></tr>
+<tr><td>28</td><td>小浜</td><td>930</td><td>797</td><td>1,727</td></tr>
+<tr><td>29</td><td>大浦</td><td>136</td><td>144※</td><td>280</td></tr>
+<tr><td>30</td><td>大浦西</td><td>377</td><td>316</td><td>693</td></tr>
+<tr><td>31</td><td>営農センター</td><td>3,400</td><td>3,188※</td><td>6,588</td></tr>
+<tr><td>32</td><td>山崎</td><td>1,225</td><td>1,430※</td><td>2,655</td></tr>
+<tr><td>33</td><td>豊浜中学校</td><td>1,215</td><td>1,123※</td><td>2,338</td></tr>
+<tr><td>34</td><td>豊浜桟橋</td><td>1,599</td><td>1,818※</td><td>3,417</td></tr>
+<tr><td>35</td><td>豊浜支所</td><td>4,279</td><td>3,444</td><td>7,723</td></tr>
+<tr><td>36</td><td>小野浦集会所</td><td>4,425</td><td>4,173</td><td>8,598</td></tr>
+<tr><td>37</td><td>漁組前</td><td>1,791</td><td>1,775※</td><td>3,566</td></tr>
+<tr><td>38</td><td>大浜桟橋</td><td>1,847</td><td>1,807</td><td>3,654</td></tr>
+<tr><td>39</td><td>立花港</td><td>252</td><td>234※</td><td>486</td></tr>
+<tr><td>40</td><td>久比</td><td>1,888</td><td>1,856※</td><td>3,744</td></tr>
+<tr><td>41</td><td>久比港</td><td>1,059</td><td>1,141</td><td>2,200</td></tr>
+<tr><td>42</td><td>初崎</td><td>298</td><td>350</td><td>648</td></tr>
+<tr><td>43</td><td>小長港</td><td>810</td><td>719</td><td>1,529</td></tr>
+<tr><td>44</td><td>大長港</td><td>1,656</td><td>1,820※</td><td>3,476</td></tr>
+<tr><td>45</td><td>大長大浦</td><td>753</td><td>783</td><td>1,536</td></tr>
+<tr><td>46</td><td>御手洗港</td><td>922</td><td>970</td><td>1,892</td></tr>
+<tr><td>47</td><td>住吉神社前</td><td>228</td><td>148※</td><td>376</td></tr>
+<tr><td>48</td><td>太高山</td><td>2</td><td>4</td><td>6</td></tr>
+</tbody>
+</table>
+</div>
+<ul class="notes">
+<li>乗車計は表の「計」列の値を使用。降車計は「計」行の値を使用し、「###」表示（セル幅不足等で値が表示されていない箇所）の列のみ、同シートの各セル値を合算して算出しています（※印）。算出方法は、表示値のある列（例：塩浜新開3,837、小浜797、蒲刈支所前307）で合計が一致することを確認済みです。</li>
+<li>一次情報：添付Excel「R6.4.1-R7.3.31_利用者のOD表_OD表_(乗降停留所)パスピー」シート1/5（R6.4.1-R7.3.31）。他シート（SF利用・定期利用等）は使用していません。</li>
+</ul>
+</section>
+</main>
+<footer>OD図：シート1（R6.4.1-R7.3.31）の数値に基づき作成</footer>
+
+</body></html>
